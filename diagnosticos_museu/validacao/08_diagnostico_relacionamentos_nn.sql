@@ -1,6 +1,10 @@
 -- ============================================================
--- Objetivo: verificar se há duplicatas em item_acervo_colaborador
---           antes de aplicar a chave primária composta.
+-- Objetivo: diagnosticar duplicidades, quantidade de pares
+-- distintos e estrutura de índices/chave primária em
+-- item_acervo_colaborador.
+--
+-- Pode ser executado antes ou depois da aplicação da melhoria.
+-- Não altera os dados nem a estrutura do banco.
 -- ============================================================
 
 USE museutrezemaio2_teste;
