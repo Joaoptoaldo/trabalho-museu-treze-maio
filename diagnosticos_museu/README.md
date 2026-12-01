@@ -16,7 +16,6 @@ Conjunto de consultas SQL utilizadas na investigação do banco `museutrezemaio2
 | `validacao/08_diagnostico_relacionamentos_nn.sql` | Diagnostica relacionamentos sem NOT NULL | Somente leitura |
 | `validacao/09_teste_duplicidade_pre_melhoria.sql` | Testa duplicidade antes da melhoria | Cria e remove tabela temporária |
 | `validacao/10_validacao_pk_composta_nn.sql` | Valida chave primária composta com NOT NULL | Somente leitura |
-
 | `melhorias/01-restricoes/melhoria_restricoes.sql` | Aplica restrições CHECK ao schema de teste | Cria/Altera (DDL) |
 | `testes/teste_fragilidade.sql` | Avalia a fragilidade de regras ao inserir valores fora do padrão | Cria e remove tabelas temporárias (teste) |
 | `melhorias/02-relacionamentos-nn/melhoria_chaves_compostas.sql` | Testa restrições de chaves compostas | Cria/Altera (DDL) |
