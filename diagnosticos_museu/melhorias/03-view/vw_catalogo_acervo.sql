@@ -67,3 +67,18 @@ LEFT JOIN revista AS r
 
 LEFT JOIN jornal AS j
     ON j.id_item_acervo = ia.id_item_acervo;
+
+-- Resultado esperado: a view aparece como VIEW
+SHOW FULL TABLES
+WHERE Tables_in_museutrezemaio2_teste = 'vw_catalogo_acervo';
+
+-- Demonstra o resultado na prática
+-- Resultado esperado: apresentar informações gerais, editora e campos específicos dos diferentes materiais
+SELECT *
+FROM vw_catalogo_acervo
+ORDER BY tipo, titulo
+LIMIT 20;
+
+
+
+
