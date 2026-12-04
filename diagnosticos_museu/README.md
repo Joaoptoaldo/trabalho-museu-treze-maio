@@ -219,7 +219,7 @@ As tabelas associativas `item_acervo_assunto` e `item_acervo_colaborador` armaze
 | [`02-bloqueio-duplicidade-assunto.png`](evidencias/02-chaves-compostas/02-bloqueio-duplicidade-assunto.png) | Execução do `teste_bloqueio_duplicidade_nn.sql` exibindo `Warning | 1062 | Duplicate entry '45-1'` via `SHOW WARNINGS` para `item_acervo_assunto`. |
 | [`03-bloqueio-duplicidade-colaborador.png`](evidencias/02-chaves-compostas/03-bloqueio-duplicidade-colaborador.png) | Execução do `teste_bloqueio_duplicidade_nn.sql` exibindo `Warning | 1062 | Duplicate entry '30-1'` via `SHOW WARNINGS` para `item_acervo_colaborador`. |
 | [`04-nova-associacao-assunto.png`](evidencias/02-chaves-compostas/04-nova-associacao-assunto.png) | Execução de inserção de par novo em `item_acervo_assunto` com `ocorrencias = 1` e `ROLLBACK`. |
-| [`05-nova-associacao-colaborador.png`](evidencias/02-chaves-compostas/05-nova-associacao-colaborador.png) | **Atenção (pendência de captura):** embora nomeada para `colaborador` e com comentário indicando colaboradores, a consulta visível nesta imagem foi executada sobre `item_acervo_assunto`. Veja as pendências na seção 6. |
+| [`05-nova-associacao-colaborador.png`](evidencias/02-chaves-compostas/05-nova-associacao-colaborador.png) | Execução de inserção de um novo par válido em `item_acervo_colaborador`, demonstrando `registros_inseridos = 1`, consulta do vínculo durante a transação e reversão confirmada após `ROLLBACK` (`registros_apos_rollback = 0`). |
 
 ---
 
@@ -260,7 +260,7 @@ O arquivo [`testes/teste_view_catalogo.sql`](testes/teste_view_catalogo.sql) imp
 |---|---|
 | [`01-view-criada.png`](evidencias/03-view-catalogo/01-view-criada.png) | `SHOW FULL TABLES` exibindo `vw_catalogo_acervo` com `Table_type = VIEW`. |
 | [`02-contagem-registros.png`](evidencias/03-view-catalogo/02-contagem-registros.png) | Consulta 2 exibindo `total_itens = 1000` e `total_view = 1000`, e painel `Action Output` confirmando a execução das 6 consultas do script `teste_view_catalogo.sql`. |
-| [`03-validacao-subtipos.png`](evidencias/03-view-catalogo/03-validacao-subtipos.png) | Grade `Result 3` exibindo 0 linhas para a verificação de duplicidades (consulta 3); painel `Action Output` mostra também `0 row(s) returned` para a verificação de subtipos (consulta 4). |
+| [`03-validacao-subtipos.png`](evidencias/03-view-catalogo/03-validacao-subtipos.png) | Captura dedicada da consulta de validação da coerência entre o tipo de cada item e os respectivos registros nas tabelas especializadas (`livro`, `revista` e `jornal`). |
 | [`04-preservacao-sem-editora.png`](evidencias/03-view-catalogo/04-preservacao-sem-editora.png) | Consulta 5 exibindo `itens_sem_editora = 53` e `itens_sem_editora_na_view = 53`. |
 | [`05-distribuicao-catalogo.png`](evidencias/03-view-catalogo/05-distribuicao-catalogo.png) | Consulta 6 exibindo `Jornal = 200`, `Livro = 500`, `Revista = 300`. |
 | [`06-consulta-consolidada-catalogo.png`](evidencias/03-view-catalogo/06-consulta-consolidada-catalogo.png) | Amostra prática do `SELECT * FROM vw_catalogo_acervo ORDER BY tipo, titulo LIMIT 20`. |
@@ -277,10 +277,7 @@ O arquivo [`testes/teste_view_catalogo.sql`](testes/teste_view_catalogo.sql) imp
 
 ### Lacunas e pendências identificadas
 
-- **Captura `05-nova-associacao-colaborador.png` (Melhoria 02):** o arquivo de imagem atual exibe uma consulta executada sobre `item_acervo_assunto` em vez de `item_acervo_colaborador`. Fica registrada como **pendência visual** a substituição por uma captura mostrando o teste em `item_acervo_colaborador` (por exemplo, o Teste 4 de `teste_bloqueio_duplicidade_item_acervo_colaborador.sql`).
-- **Captura do script `teste_bloqueio_duplicidade_item_acervo_colaborador.sql` (Melhoria 02):** o script está versionado e inclui teste automatizado via procedure (`test_bloqueio_duplicidade_colaborador`) e teste de inserção válida com limpeza, porém ainda não há captura específica desse script em `evidencias/02-chaves-compostas/`.
-- **Captura dedicada da consulta 4 da View (`teste_view_catalogo.sql`):** em `03-validacao-subtipos.png`, o painel `Action Output` registra `0 row(s) returned` para a consulta 4, mas a aba visível da grade de resultados é a da consulta 3 (`Result 3`). Caso desejado para apresentação, pode-se adicionar captura específica da grade `vw_catalogo_acervo 4`.
-- **Dados de carga não versionados:** a ausência do script de carga e do dicionário de dados impede a reprodução automática da massa de 1.000 itens apenas com os arquivos deste repositório.
+- **Dados de carga não versionados:** a ausência dos scripts originais de carga e do dicionário de dados impede a reprodução automática da massa de 1.000 itens apenas com os arquivos deste repositório. A preparação completa de um ambiente reproduzível depende da disponibilização desses materiais ou de uma carga de teste equivalente.
 
 ---
 
